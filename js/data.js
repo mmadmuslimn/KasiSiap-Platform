@@ -3,7 +3,7 @@
  * Seeded with UiTM uFuture Session 20264I data for MUHAMMADIA BIN MUSLIMIN (2023674252).
  */
 
-const DATA_VERSION = '20264I-v1';
+const DATA_VERSION = '20264I-v2';
 
 const STORAGE_KEYS = {
   USERS: 'kasisiap_md_users',
@@ -23,7 +23,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMR531',
     date: '2026-12-07',
     duration: '30 mins',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-2',
@@ -31,7 +31,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMR531',
     date: '2026-12-08',
     duration: '2 hrs',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-3',
@@ -39,7 +39,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMS565',
     date: '2026-12-09',
     duration: '1.5 hrs',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-4',
@@ -47,7 +47,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMS566',
     date: '2026-12-10',
     duration: '2 hrs',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-5',
@@ -72,7 +72,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMS566',
     date: '2026-12-16',
     duration: '2 hrs',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-8',
@@ -105,7 +105,7 @@ const DEFAULT_STUDY_TASKS = [
     course: 'IMS566',
     date: '2026-12-24',
     duration: '2 hrs',
-    completed: false,
+    completed: true,
   },
   {
     id: 'st-12',
@@ -174,7 +174,7 @@ const DEFAULT_ASSIGNMENTS = [
     course: 'IMR531',
     dueDate: '2026-12-07',
     priority: 'High',
-    status: 'Pending',
+    status: 'Completed',
   },
   {
     id: 'as-2',
@@ -198,7 +198,7 @@ const DEFAULT_ASSIGNMENTS = [
     course: 'IMS565',
     dueDate: '2026-12-13',
     priority: 'Medium',
-    status: 'In Progress',
+    status: 'Completed',
   },
   {
     id: 'as-5',
@@ -303,14 +303,6 @@ const DEFAULT_ASSIGNMENTS = [
     dueDate: '2026-11-15',
     priority: 'Low',
     status: 'Completed',
-  },
-  {
-    id: 'as-18',
-    title: 'Final Assessment / Examination Period (30%–40%)',
-    course: 'ALL',
-    dueDate: '2027-01-18',
-    priority: 'High',
-    status: 'Pending',
   },
 ];
 
