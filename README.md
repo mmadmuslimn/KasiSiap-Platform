@@ -90,8 +90,8 @@ erDiagram
         string status
     }
 
-    USER ||--o{ STUDY_TASK : "plans"  }
-    USER ||--o{ ASSIGNMENT : "tracks" }
+    USER ||--o{ STUDY_TASK : "plans"  
+    USER ||--o{ ASSIGNMENT : "tracks" 
 ```
 
 ---
