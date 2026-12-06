@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="KasiSiap Assignment Tracker — Track coursework deadlines, priorities, and submission statuses." />
+  <meta name="author" content="IMS566 Student Project" />
+  <title>Assignment Tracker | KasiSiap</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Google Fonts: Inter, DM Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header id="app-header"></header>
+
+  <main class="md-container py-3">
+    <!-- Page Header -->
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <div class="md-overline">Coursework</div>
+        <h1 class="md-headline mb-0">Assignment Tracker</h1>
+      </div>
+      <span id="assignment-summary" class="md-chip-status md-chip-teal">0 active</span>
+    </section>
+
+    <!-- Add Assignment Widget -->
+    <section class="md-card mb-3" aria-label="Add new assignment">
+      <div class="md-overline mb-2">New Assignment</div>
+      <form id="assignment-form" class="row g-2 align-items-end" autocomplete="off">
+        <div class="col-12 col-md-4">
+          <label for="as-title" class="md-label">Assignment Title</label>
+          <input type="text" id="as-title" class="md-input" placeholder="e.g., Final Project Report" maxlength="160"
+            required />
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="as-course" class="md-label">Course</label>
+          <input type="text" id="as-course" class="md-input md-mono" placeholder="IMS566" maxlength="20" required />
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="as-due" class="md-label">Due Date</label>
+          <input type="date" id="as-due" class="md-input" required />
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="as-priority" class="md-label">Priority</label>
+          <select id="as-priority" class="md-select">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <button type="submit" class="btn-md-primary w-100">
+            <i class="bi bi-plus-lg"></i> Add
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Multi-Parameter Filters & Search -->
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <select id="filter-status" class="md-select"
+          style="width: auto; height: 30px; padding: 2px 8px; font-size: 12px;" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+        <select id="filter-priority" class="md-select"
+          style="width: auto; height: 30px; padding: 2px 8px; font-size: 12px;" aria-label="Filter by priority">
+          <option value="all">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <select id="filter-course" class="md-select"
+          style="width: auto; height: 30px; padding: 2px 8px; font-size: 12px;" aria-label="Filter by course">
+          <option value="all">All Courses</option>
+        </select>
+
+        <button type="button" id="reset-as-filters-btn" class="btn-md-ghost btn-md-sm d-none">Reset</button>
+      </div>
+
+      <div style="width: 100%; max-width: 220px;">
+        <input type="search" id="assignment-search" class="md-input" style="height: 30px; font-size: 12px;"
+          placeholder="Search assignments..." aria-label="Search assignments" />
+      </div>
+    </section>
+
+    <!-- Assignments Compact Table Card -->
+    <section class="md-card p-0 overflow-hidden" aria-label="Assignments Table">
+      <div class="table-responsive">
+        <table class="table md-table">
+          <thead>
+            <tr>
+              <th scope="col">Assignment</th>
+              <th scope="col">Course</th>
+              <th scope="col">Due</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody id="assignments-tbody"></tbody>
+        </table>
+      </div>
+      <div id="assignments-empty" class="p-4 text-center md-caption d-none">
+        No assignments match your current filter.
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Assignment Modal -->
+  <div class="modal fade" id="editAssignmentModal" tabindex="-1" aria-labelledby="editAssignmentModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content md-modal">
+        <form id="edit-assignment-form">
+          <input type="hidden" id="edit-as-id" />
+          <div class="modal-header py-2 px-3">
+            <h2 class="modal-title md-subhead" id="editAssignmentModalLabel">Edit Assignment</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+              style="font-size: 11px;"></button>
+          </div>
+          <div class="modal-body p-3">
+            <div class="mb-2">
+              <label for="edit-as-title" class="md-label">Assignment Title</label>
+              <input type="text" id="edit-as-title" class="md-input" maxlength="160" required />
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label for="edit-as-course" class="md-label">Course</label>
+                <input type="text" id="edit-as-course" class="md-input md-mono" maxlength="20" required />
+              </div>
+              <div class="col-6">
+                <label for="edit-as-due" class="md-label">Due Date</label>
+                <input type="date" id="edit-as-due" class="md-input" required />
+              </div>
+              <div class="col-6">
+                <label for="edit-as-priority" class="md-label">Priority</label>
+                <select id="edit-as-priority" class="md-select">
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="edit-as-status" class="md-label">Status</label>
+                <select id="edit-as-status" class="md-select">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer py-2 px-3">
+            <button type="button" class="btn-md-ghost btn-md-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-md-primary btn-md-sm">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/assignments.js"></script>
+</body>
+
+</html>

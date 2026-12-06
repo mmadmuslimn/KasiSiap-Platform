@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="KasiSiap Dashboard — Compact MiniDash overview of your study tasks, assignment deadlines, and course analytics." />
+  <meta name="author" content="IMS566 Student Project" />
+  <title>Dashboard | KasiSiap</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Google Fonts: Inter, DM Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header id="app-header"></header>
+
+  <main class="md-container py-3">
+    <!-- Compact Page Header -->
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <div class="md-overline">Student Overview</div>
+        <h1 class="md-headline mb-0">Welcome, <span id="greeting-name">Student</span></h1>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a href="study-plan.html" class="btn-md-secondary btn-md-sm text-decoration-none">
+          <i class="bi bi-plus-lg"></i> Study Task
+        </a>
+        <a href="assignments.html" class="btn-md-primary btn-md-sm text-decoration-none">
+          <i class="bi bi-plus-lg"></i> Assignment
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Access Student Links -->
+    <section aria-label="Quick Access Links" class="mb-3">
+      <div class="md-overline mb-2">Quick Access &middot; UiTM Student Portals</div>
+      <div class="md-quick-grid">
+        <a href="https://simsweb.uitm.edu.my/SPORTAL_APP/SPORTAL_LOGIN/index_login.htm" target="_blank"
+          rel="noopener noreferrer" class="md-card md-quick-link">
+          <span class="md-quick-top">
+            <img src="assets/student-portal.png" alt="UiTM Student Portal Logo" class="md-quick-logo" />
+            <i class="bi bi-box-arrow-up-right md-quick-ext" aria-hidden="true"></i>
+          </span>
+          <span class="min-w-0">
+            <span class="d-block fw-semibold text-truncate" style="color: var(--md-text);">Student Portal</span>
+            <!-- <span class="d-block md-caption text-truncate">simsweb.uitm.edu.my</span> -->
+          </span>
+        </a>
+
+        <a href="https://mystudent.uitm.edu.my" target="_blank" rel="noopener noreferrer" class="md-card md-quick-link">
+          <span class="md-quick-top">
+            <img src="assets/mystudent.png" alt="MyStudent Logo" class="md-quick-logo" />
+            <i class="bi bi-box-arrow-up-right md-quick-ext" aria-hidden="true"></i>
+          </span>
+          <span class="min-w-0">
+            <span class="d-block fw-semibold text-truncate" style="color: var(--md-text);">MyStudent</span>
+            <!-- <span class="d-block md-caption text-truncate">mystudent.uitm.edu.my</span> -->
+          </span>
+        </a>
+
+        <a href="https://ufuture.uitm.edu.my" target="_blank" rel="noopener noreferrer" class="md-card md-quick-link">
+          <span class="md-quick-top">
+            <img src="assets/ufuture.png" alt="UFUTURE Logo" class="md-quick-logo" />
+            <i class="bi bi-box-arrow-up-right md-quick-ext" aria-hidden="true"></i>
+          </span>
+          <span class="min-w-0">
+            <span class="d-block fw-semibold text-truncate" style="color: var(--md-text);">UFUTURE</span>
+            <!-- <span class="d-block md-caption text-truncate">ufuture.uitm.edu.my</span> -->
+          </span>
+        </a>
+
+        <a href="https://permata.uitm.edu.my" target="_blank" rel="noopener noreferrer" class="md-card md-quick-link">
+          <span class="md-quick-top">
+            <img src="assets/permata.png" alt="PERMATA Perpustakaan UiTM Logo" class="md-quick-logo" />
+            <i class="bi bi-box-arrow-up-right md-quick-ext" aria-hidden="true"></i>
+          </span>
+          <span class="min-w-0">
+            <span class="d-block fw-semibold text-truncate" style="color: var(--md-text);">PERMATA Library</span>
+            <!-- <span class="d-block md-caption text-truncate">PTAR Library</span> -->
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2-Column Draggable KPI Metric Widget Grid (4 Widgets) -->
+    <section aria-label="Key Study Metrics" class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="md-overline">Metrics &middot; Tap to expand, drag to reorder</span>
+        <button type="button" id="reset-widgets-btn" class="btn-md-ghost btn-md-sm d-none">
+          Reset layout
+        </button>
+      </div>
+      <div id="kpi-widget-grid" class="md-widget-grid"></div>
+    </section>
+
+    <!-- Full-Width Chart Widgets (2 Widgets) -->
+    <section class="md-widget-grid mb-3" aria-label="Study Analytics Charts">
+      <div class="md-card md-widget-full">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h2 class="md-subhead mb-0">Workload by Course</h2>
+            <p class="md-caption mb-0">Study tasks vs. assignments per course</p>
+          </div>
+          <span class="md-chip-status md-chip-primary">Live</span>
+        </div>
+        <div class="md-chart-wrap">
+          <canvas id="courseWorkloadChart" aria-label="Workload by course bar chart" role="img"></canvas>
+        </div>
+      </div>
+
+      <div class="md-card md-widget-full">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h2 class="md-subhead mb-0">Assignment Status</h2>
+            <p class="md-caption mb-0">Completed, In Progress, and Pending breakdown</p>
+          </div>
+          <span class="md-chip-status md-chip-teal">Aggregated</span>
+        </div>
+        <div class="md-chart-wrap">
+          <canvas id="assignmentStatusChart" aria-label="Assignment status doughnut chart" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact List Widgets (2 Widgets — Total 8 Widgets on Screen) -->
+    <section class="md-widget-grid" aria-label="Upcoming Items">
+      <div class="md-card md-widget-full p-0 overflow-hidden">
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+          <h2 class="md-subhead mb-0">Upcoming Assignments</h2>
+          <a href="assignments.html" class="md-caption text-decoration-none" style="color: var(--md-primary);">
+            View all &rarr;
+          </a>
+        </div>
+        <div id="upcoming-assignments-list" class="md-list"></div>
+      </div>
+
+      <div class="md-card md-widget-full p-0 overflow-hidden">
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+          <h2 class="md-subhead mb-0">Pending Study Tasks</h2>
+          <a href="study-plan.html" class="md-caption text-decoration-none" style="color: var(--md-primary);">
+            View all &rarr;
+          </a>
+        </div>
+        <div id="pending-tasks-list" class="md-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Expanded Widget Detail Modal (MiniDash Tap-to-Expand) -->
+  <div class="modal fade" id="widgetDetailModal" tabindex="-1" aria-labelledby="widgetDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content md-modal">
+        <div class="modal-header py-2 px-3">
+          <h2 class="modal-title md-subhead" id="widgetDetailTitle">Metric Details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            style="font-size: 11px;"></button>
+        </div>
+        <div class="modal-body p-3" id="widgetDetailBody"></div>
+        <div class="modal-footer py-2 px-3">
+          <a id="widgetDetailLink" href="study-plan.html" class="btn-md-primary btn-md-sm text-decoration-none">Open
+            Page</a>
+          <button type="button" class="btn-md-ghost btn-md-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
